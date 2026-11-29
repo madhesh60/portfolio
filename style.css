@@ -299,6 +299,7 @@ footer a { color: inherit; }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 #lightbox img[src$=".svg"] { width: min(92vw, 960px); }
+#lightbox img[src$="-thumb.webp"] { width: min(92vw, 300px); }
 #lightbox figcaption a { color: inherit; }
 #lightbox figcaption {
   font-family: var(--mono);

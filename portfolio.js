@@ -40,13 +40,22 @@
     event.preventDefault();
     const project = link.closest('article').querySelector('h3 a');
     const source = dialog.querySelector('figcaption a');
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    const thumbnail = link.querySelector('img');
+    const initial = thumbnail.complete && thumbnail.naturalWidth ? thumbnail.currentSrc : link.href;
+    image.src = initial;
+    image.alt = thumbnail.alt;
     dialog.querySelector('figcaption span').textContent = image.alt;
     source.href = project.href;
     const kind = project.pathname.split('/')[3];
     source.textContent = { issues: 'View issue', pull: 'View pull request' }[kind] || 'View repository';
     dialog.showModal();
+    if (initial !== link.href) {
+      const full = new Image();
+      full.src = link.href;
+      full.decode().then(() => {
+        if (dialog.open && image.src === initial) image.src = full.src;
+      }).catch(() => {}); // Keep the thumbnail visible if the full image is unavailable.
+    }
   });
   dialog.addEventListener('click', event => {
     if (event.target === dialog || event.target.closest('.close')) dialog.close();
