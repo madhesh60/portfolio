@@ -17,6 +17,37 @@
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #191b1d;
+    --text: #e9e6df;
+    --muted: #b3b3ad;
+    --faint: #91938e;
+    --border: #393c3e;
+    --link: #a4c9ed;
+    --link-hover: #d2e7fa;
+    --underline: #617d95;
+  }
+}
+.theme-toggle {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--text); border-color: currentColor; }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.theme-toggle[hidden], .theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -50,6 +81,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-ra
 
 /* ---------- Header ---------- */
 .site-header { margin-bottom: 56px; }
+.portfolio-return { display: inline-block; margin-bottom: 36px; font-size: 0.9rem; }
 
 .site-header h1 {
   font-family: var(--serif);
@@ -59,7 +91,24 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-ra
   letter-spacing: -0.015em;
 }
 
-.tagline { margin: 10px 0 14px; color: var(--muted); font-size: 0.98rem; }
+.site-header .wordmark {
+  margin-bottom: 14px;
+  font-size: clamp(2.8rem, 7vw, 4rem);
+  letter-spacing: -0.045em;
+}
+.skip { position: absolute; left: -10000px; }
+.skip:focus { position: static; }
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.contents a { padding: 3px 0; }
+section[id] { scroll-margin-top: 20px; }
 
 .focus {
   list-style: none;
@@ -102,8 +151,12 @@ h2 {
 }
 
 /* About: editorial serif */
-#about p { font-family: var(--serif); font-size: 1.08rem; line-height: 1.75; }
+#about p, .personal-notes p:not(.more) { font-family: var(--serif); font-size: 1.08rem; line-height: 1.75; }
 #about .lede { font-size: 1.18rem; }
+
+.personal-notes { max-width: 58ch; }
+.personal-notes section { margin: 32px 0; }
+.personal-notes h2 { margin-bottom: 12px; }
 
 .areas {
   display: grid;
@@ -170,7 +223,11 @@ h2 {
   padding: 1px 6px;
 }
 .stack { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin: 4px 0 10px; }
-.entry p { margin: 0; }
+.entry p:not(.stack) { margin: 0; }
+.project-note { margin-top: 10px; }
+.project-note summary { width: fit-content; cursor: pointer; color: var(--link); font-size: 0.88rem; }
+.project-note summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.project-note[open] p { margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--border); }
 
 /* ---------- Recognition ---------- */
 .awards { list-style: none; margin: 0; padding: 0; }
@@ -230,18 +287,19 @@ footer a { color: inherit; }
 #lightbox[open] { display: grid; }
 #lightbox::backdrop {
   background: rgba(10, 10, 10, 0.8);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 #lightbox figure { margin: 0; display: grid; gap: 12px; justify-items: center; cursor: default; }
 #lightbox img {
-  width: min(92vw, 960px);
+  width: auto;
+  max-width: min(92vw, 960px);
   max-height: 82vh;
   object-fit: contain;
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
+#lightbox img[src$=".svg"] { width: min(92vw, 960px); }
+#lightbox figcaption a { color: inherit; }
 #lightbox figcaption {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -281,8 +339,9 @@ body:has(#lightbox[open]) { overflow: hidden; }
 }
 
 @media print {
+  .theme-toggle { display: none; }
   body { margin: 0 auto; font-size: 11pt; }
-  .thumb, #lightbox, .links svg { display: none; }
+  .thumb, #lightbox, .links svg, .contents, .skip, footer a[href="#top"] { display: none; }
   a { color: inherit; text-decoration: none; }
   .entry, .awards li, .post { break-inside: avoid; }
 }
