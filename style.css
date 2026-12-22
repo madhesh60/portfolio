@@ -19,15 +19,17 @@
 
 @media screen {
   :root {
-    --twilight: #68639440;
-    --pine: #43827652;
-    --fog: #d5ddd8e6;
+    --chestnut: #a6765033;
+    --wine: #93425d29;
+    --twilight: #716b9c2e;
+    --pine: #43827638;
     --header-muted: #4c5958;
     --control-border: #2f3a3d40;
     background:
-      radial-gradient(ellipse 42% 95% at 39% -24%, var(--fog), transparent),
-      radial-gradient(ellipse 55% 100% at 84% -8%, var(--pine), transparent),
-      radial-gradient(ellipse 52% 85% at 2% 0, var(--twilight), transparent),
+      radial-gradient(ellipse 34% 78% at 0 -6%, var(--chestnut), transparent),
+      radial-gradient(ellipse 42% 100% at 24% -19%, var(--wine), transparent),
+      radial-gradient(ellipse 42% 83% at 55% -10%, var(--twilight), transparent),
+      radial-gradient(ellipse 45% 105% at 90% -16%, var(--pine), transparent),
       var(--bg);
     background-repeat: no-repeat;
     background-size: 100% clamp(168px, 20vw, 280px);
@@ -35,9 +37,10 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --twilight: #474265a8;
-    --pine: #286153b3;
-    --fog: #5c6e6ca6;
+    --chestnut: #87543299;
+    --wine: #812d50c2;
+    --twilight: #534988b8;
+    --pine: #217364bf;
     --header-muted: #c2cdca;
     --control-border: #d5ddd84d;
     --bg: #191b1d;
