@@ -38,10 +38,10 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
     background-size: 100% clamp(112px, 13vw, 172px);
-    --chestnut: #87543238;
-    --wine: #812d504a;
-    --twilight: #53498845;
-    --pine: #21736440;
+    --chestnut: #8754322a;
+    --wine: #812d5038;
+    --twilight: #53498834;
+    --pine: #21736430;
     --header-muted: #c2cdca;
     --control-border: #d5ddd84d;
     --bg: #191b1d;
